@@ -1,0 +1,51 @@
+part,search,accept
+tune,huge hole in my street,^Road Maintenance - .*Pothole
+tune,my neighbour's music is too loud at night,^Noise - Music
+tune,the street lamp outside my house is dark,^Traffic Operations - Light (Out|Damaged)
+tune,somebody took my green bin,Missing or stolen green bins
+tune,barking next door won't stop,^Animals - Dog Barking
+tune,water is coming up through my basement floor,Basement Flooding
+tune,dead raccoon on the road,Dead Animals
+tune,car parked in a handicapped spot,Accessible space|^Designated Parking
+tune,rats in my backyard,Rats-Exterior|Rat Control
+tune,sidewalk is covered in ice,Sidewalk/Pathways/Trails Slippery/Icy
+tune,my landlord won't turn on the heating,Heat-(Insufficient|Mechanical)
+tune,brown water from the tap,Discoloured Water|Water Quality - Water Quality
+tune,neighbour never cuts the lawn,Property Standards - Grass Long
+tune,someone spray painted a swastika,^Graffiti - Hate
+tune,big branch about to fall on my car,Hanging/Broken Branches|Immediate Tree Hazard
+tune,used syringes on the footpath,Needles
+tune,the plow hasn't come down our road,Travelled Surface Not Plowed
+tune,wasps in a city tree,Bee or Wasp
+tune,cars go way too fast on our street,Speed Concern
+tune,a truck is running its engine for an hour,^Noise - Idling
+final,pavement crater damaged my tire,^Road Maintenance - .*Pothole|Private Property Damaged
+final,builders hammering at 6 in the morning,^Noise - Construction
+final,red light isn't working at the crossing,Traffic Operations - Signal (Bulb Out|Light Out|Power Outage|Flash|Other|Pedestrian Head)
+final,I need another compost bin,Green bins additional
+final,I was bitten by a dog,Dog Bite|Animal Bites
+final,no water in my house,^No Water/Poor Pressure|^Water Turn On/Off
+final,squirrel hurt and can't walk,Injured Animal
+final,car blocking my driveway,^Laneways
+final,someone dumped a mattress on the street,Dumping on Road|Illegal Dumping
+final,people sleeping in tents in the park,Encampments
+final,snow piled so high I can't see traffic,Line of Sight|Snow ?[Bb]anks Cut Back|Visibility Review
+final,is there lead in my drinking water,Lead Testing
+final,storm drain is clogged with leaves,Catchbasin/Maint. Hole (Blocked|Issue)|Catchbasin Investigation
+final,lost my cat,Animal/Lost Pet
+final,neighbour building a deck without permission,Work Without a Permit
+final,I want a tree planted in front of my house,Tree in Trust|Tree Planting
+final,broken swing at the playground,Play Apparatus
+final,saw a coyote near the school,Coyotes
+final,parking meter won't take my card,Parking Payment Machine Card Reader|Parking Meter Card Reader
+final,fireworks going off at midnight,^Fireworks
+final,owner didn't clean up after their dog,Stoop and Scoop
+final,restaurant kitchen is filthy,Restaurant Inspection|Licensing - Food Premise|Public Health Inspector Explain
+final,scooter left in the middle of the sidewalk,E-Scooter - Misparked
+final,sewer smell in my bathroom,Indoor Odours
+final,trash can in the park is overflowing,Waste Receptacle Full
+final,leaking fire hydrant,Hydrant (Investigation|or Bulk Fill Station - Emergency)|Hydrant.*Leak
+final,when is garbage day,Calendar & Communication
+final,Airbnb party house next door,Short Term Rental|^Noise - (Music|Shouting)
+final,the stop sign got knocked over,Traffic Operations - Sign (Priority|Leaning|Other|.*Down|.*Missing)
+final,apartment elevator is broken,Property Standards - Elevators
