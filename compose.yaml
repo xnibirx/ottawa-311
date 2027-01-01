@@ -1,0 +1,29 @@
+services:
+  db:
+    image: pgvector/pgvector:pg18
+    environment:
+      POSTGRES_PASSWORD: ${OTTAWA_OWNER_PW}
+      OTTAWA_OWNER_PW: ${OTTAWA_OWNER_PW}
+      OTTAWA_READER_PW: ${OTTAWA_READER_PW}
+    volumes:
+      - dbdata:/var/lib/postgresql
+      - ./sql/00_database.sql:/docker-entrypoint-initdb.d/00_database.sql:ro
+    healthcheck:
+      # -h localhost: only answers once the first-time setup has finished
+      test: ["CMD", "pg_isready", "-h", "localhost", "-U", "postgres"]
+      interval: 5s
+      retries: 20
+  app:
+    build: .
+    environment:
+      OTTAWA_HOST: db
+      OTTAWA_PORT: 5432
+      OTTAWA_OWNER_PW: ${OTTAWA_OWNER_PW}
+      OTTAWA_READER_PW: ${OTTAWA_READER_PW}
+    volumes:
+      - ./data:/app/data:ro
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  dbdata:

@@ -69,7 +69,34 @@ If new data brings new services, run `python -m src.search --index`. It only pre
 
 ## Run it
 
-Needs PostgreSQL 18 with pgvector, and Python 3.12. Download the two files from [Open Ottawa](https://open.ottawa.ca) as `data/requests_2025.csv` and `data/requests_2026.csv`, then:
+Download the two files from [Open Ottawa](https://open.ottawa.ca) as `data/requests_2025.csv` and `data/requests_2026.csv`. Then pick one way.
+
+### With Docker
+
+Needs only Docker. Make a file named `.env` in this folder with two passwords of your own, using letters, numbers and dashes:
+
+```
+OTTAWA_OWNER_PW=choose-one
+OTTAWA_READER_PW=choose-another
+```
+
+Then start it:
+
+```
+docker compose up -d --build
+```
+
+This starts PostgreSQL, creates the tables and loads both files, which took about two minutes on my laptop. `docker compose logs -f app` shows the result. Then ask it something:
+
+```
+docker compose exec db psql -U postgres -d ottawa311 -c "SELECT count(*) FROM city.request"
+```
+
+The `app` container stops when the load is done; the database keeps running. `docker compose down` stops it and keeps the data. The search by meaning isn't included here, because its packages are very large.
+
+### Without Docker
+
+Needs PostgreSQL 18 with pgvector, and Python 3.12. This one includes the search.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File setup.ps1
